@@ -1,0 +1,153 @@
+ <!DOCTYPE html>
+<html lang=pt-br>
+<head>
+     <title>Meu bem</title>
+     <style>
+	    h1{ 
+		   font-family: Arial;
+		   font-size: 30pt;
+		   color: purple;
+		   text-shadow: 3px 2px 2px black;
+		   text-align: center;
+		  }
+		  
+		h2{  
+		   font-family: Arial;
+		   font-size: 30pt;
+		   color: black;
+		   text-align: center;
+		  }
+		img{ 
+		   display: block;
+		   margin: 0 auto;
+		   }
+		   
+		.coracao {
+        position: fixed;
+        font-size: 25px;
+        animation-name: cair;
+        animation-timing-function: linear;
+        animation-iteration-count: 1;
+    }
+
+    @keyframes cair {
+        to {
+            transform: translateY(120vh);
+            opacity: 0;
+        }
+	
+    } 
+
+    #interface {
+    margin-top: 120px; 
+     }
+
+      #menu-musicas {
+            position: fixed;
+            top: 10px;             
+            left: 50%;
+            transform: translateX(-50%);  /* centraliza */
+            z-index: 9999;
+            background: rgba(255, 255, 255, 0.7); 
+            padding: 10px 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            }
+
+    
+    #menu-musicas button {
+           padding: 8px 14px;
+           margin: 5px;
+           border-radius: 8px;
+           border: none;
+           background: purple;
+           color: white;
+           font-weight: bold;
+           cursor: pointer;
+        }
+
+    #menu-musicas button:hover {
+        background: rgb(180, 0, 180);
+      }
+
+
+	</style>	  
+</head>
+<body>
+
+ <div id=interface>  
+ 
+     <div>
+	<h1>Para o amor da minha vida</h1>
+     <h2>Nathalle Lohanny da Silva você é o meu mundo!</h2>
+	 </div>
+	
+	
+	<div style="text-align:center; margin-top:20px;">
+	<img src=_imagens\love.jpeg alt="Love" style="width:300px; border-radius:20px; display:block; margin:0 auto;">
+	 <p style="
+        color: purple;
+        font-size: 22px;
+        font-style: italic;
+        font-weight:600;
+        line-height:1.5;
+        max-width: 700px;  
+        margin: 15px auto 0 auto;   
+        text-align: center;
+    ">
+    <em>"Desde que você entrou na minha vida, há um ano e oito meses, cada dia se tornou mais cheio de amor e significado. São oito meses de namoro, e nesses meses você me fez conhecer o verdadeiro amor, me fez sentir amada de forma pura e genuína. 
+      Eu prometo estar ao seu lado pelo resto da minha vida, enfrentando tudo que vier, porque meu amor por você é infinito e sincero. Que os próximos meses e anos sejam tão especiais quanto cada momento que passamos juntos, e que nosso primeiro ano de namoro seja apenas o começo de uma história eterna. Você é meu mundo, meu amor, minha luz em todos os dias!."</em>
+  </p>
+</div>
+	
+	
+		<audio id="player" controls style="display:none;"></audio>
+	<div id="menu-musicas">
+        <button onclick="tocar('_audio/marilia.mp3.mp3')">💜 Marília Mendonça</button> 
+		<button onclick="tocar('_audio/rock.mp3.mp3')">🎸 Rock</button> 
+		<button onclick="tocar('_audio/pop.mp3.mp3')">🎤 Pop</button> 
+		<button onclick="tocar('_audio/mpb.mp3.mp3')">🎧 MPB</button> 
+		<button onclick="tocar('_audio/ingles.mp3.mp3')">💗 Inglês</button> 
+		<button onclick="tocar('_audio/sertanejo.mp3.mp3')">🤠 Sertanejo</button>
+		
+    </div>
+
+	
+	
+	
+	 <script>
+          function tocar(musica) {
+          const player = document.getElementById("player");
+          player.src = musica;
+          player.play();
+}
+     </script>
+ 
+ 
+	 <script>
+          function criarCoracao() {
+          const coracao = document.createElement("div");
+          coracao.classList.add("coracao");
+          coracao.innerHTML = "💜";
+
+          coracao.style.left = Math.random() * 100 + "vw";   // posição X aleatória
+          coracao.style.top = Math.random() * 100 + "vh";    // posição Y aleatória
+          coracao.style.animationDuration = 2 + Math.random() * 3 + "s";
+
+          document.body.appendChild(coracao);
+
+          setTimeout(() => {
+          coracao.remove();
+        }, 5000);
+        }
+
+          setInterval(criarCoracao, 300);
+		  
+		  
+    </script>
+	
+</body>
+</html>
+ 
+  
+   
